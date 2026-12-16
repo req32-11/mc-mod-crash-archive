@@ -9,12 +9,15 @@
 |---|---|---|
 | `0xC0000005` / `nvoglv64.dll+0x15B8C5D` | 启动 6–21 秒退出，Render thread，日志止于 `Created: ... blocks.png-atlas`，**无 crash-report、只有 hs_err** | [#1](https://github.com/req32-11/mc-mod-crash-archive/issues/1) · 复盘 [#4](https://github.com/req32-11/mc-mod-crash-archive/issues/4) |
 | `plain failed to transform tools.ping` / `EXCEPTION_ACCESS_VIOLATION read from 0x0 at nvoglv64` | 同上崩溃的 hs_err 原文写法 | [#4](https://github.com/req32-11/mc-mod-crash-archive/issues/4) |
+| `A node is being used after it has been destroyed` / `GridNode#getGrid` | 服务端 tick（`ServerTickPost`）flush 时读到已销毁的 AE2 节点，崩溃后「保存并退出」卡在 `Saving worlds`，只能强杀 javaw | [#5](https://github.com/req32-11/mc-mod-crash-archive/issues/5) |
 | `InvalidMixinException` + `@Shadow` + `ReferenceSet` | 装配矩阵（Super Assembler Matrix）成型瞬间崩，Mixin 字段类型不匹配 | [#2](https://github.com/req32-11/mc-mod-crash-archive/issues/2) |
 | `set_output_sides.png` / 输出方向面板全黑 | Applied Generators 0.3.2 GUI 贴图未打进 jar | [#3](https://github.com/req32-11/mc-mod-crash-archive/issues/3) |
 
 **关键词全集**：`0xC0000005` `nvoglv64+0x15B8C5D` `nvoglv64.dll` `glTexSubImage2D` `blocks.png-atlas`
 `Render thread` `hs_err_pid` `IllegalStateException: A node is being used after it has been destroyed`
 `InvalidMixinException` `@Shadow` `ReferenceSet` `java.util.Set` `set_output_sides.png`
+`A node is being used after it has been destroyed` `GridNode#getGrid` `TrafficHooks` `ServerTickPost`
+`Saving worlds 卡住` `ae2trafficmonitor` `AE2 Traffic Monitor` `FireBall1725` `FireCore` `LabeledWirelessTransceiver`
 `NeoForge 26.1.2` `Minecraft 26.1.2` `AE2 26.1` `ExtendedAE` `ExtendedAE_Plus` `Applied Flux` `Modern Mekanism`
 
 ## 案例索引
@@ -25,6 +28,7 @@
 | [2](https://github.com/req32-11/mc-mod-crash-archive/issues/2) | ExtendedAE_Plus 1.6.3.1 | 装配矩阵成型即 `InvalidMixinException` | 本地两行可修（`ReferenceSet` → `java.util.Set`），上游未动 |
 | [3](https://github.com/req32-11/mc-mod-crash-archive/issues/3) | AppliedGenerators 0.3.2 | 输出方向面板贴图缺失 | **已完成**，`v0.3.3` 修复 |
 | [4](https://github.com/req32-11/mc-mod-crash-archive/issues/4) | ExtendedAE（复盘） | 上面 #1 的完整技术复盘：根因、PR、为何被判「不受理」 | 参考文档 |
+| [5](https://github.com/req32-11/mc-mod-crash-archive/issues/5) | AE2 Traffic Monitor 26.11.0-rc.4（+FireCore 26.12.1） | 拆 ExtendedAE_Plus 无线收发器后 `IllegalStateException: A node is being used after it has been destroyed`，存档退出卡死 | **已完成**：本机自编译 guard 补丁，实测拆收发器 + 存档退出通过 |
 
 ## 上报模板
 
@@ -41,3 +45,4 @@
 - 所有日志为原件，不做截断；哈希值可用于核对。
 - 涉及上游的修复会附提交号与 PR 链接，便于追溯。
 - 遇到**没有 Java 栈、只有 hs_err** 的原生崩溃，先做 mod 二分再上报，否则维护者也无法定位。
+
