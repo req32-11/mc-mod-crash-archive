@@ -19,6 +19,7 @@
 `A node is being used after it has been destroyed` `GridNode#getGrid` `TrafficHooks` `ServerTickPost`
 `Saving worlds 卡住` `ae2trafficmonitor` `AE2 Traffic Monitor` `FireBall1725` `FireCore` `LabeledWirelessTransceiver`
 `NeoForge 26.1.2` `Minecraft 26.1.2` `AE2 26.1` `ExtendedAE` `ExtendedAE_Plus` `Applied Flux` `Modern Mekanism`
+`ExtendedAE#707` `too heated` `lock_reason` `ghost` `ArrivedBog593` `AssemblerGlassBakedModel#putVertex` `bab60912`
 
 ## 案例索引
 
@@ -29,6 +30,7 @@
 | [3](https://github.com/req32-11/mc-mod-crash-archive/issues/3) | AppliedGenerators 0.3.2 | 输出方向面板贴图缺失 | **已完成**，`v0.3.3` 修复 |
 | [4](https://github.com/req32-11/mc-mod-crash-archive/issues/4) | ExtendedAE（复盘） | 上面 #1 的完整技术复盘：根因、PR、为何被判「不受理」 | 参考文档 |
 | [5](https://github.com/req32-11/mc-mod-crash-archive/issues/5) | AE2 Traffic Monitor 26.11.0-rc.4（+FireCore 26.12.1） | 拆 ExtendedAE_Plus 无线收发器后 `IllegalStateException: A node is being used after it has been destroyed`，存档退出卡死 | **已完成**：本机自编译 guard 补丁，实测拆收发器 + 存档退出通过 |
+| [6](https://github.com/req32-11/mc-mod-crash-archive/issues/6) | ExtendedAE 26.1.2 #707（处置记录） | 关闭理由「不受理自行构建」被 1.0.3 alpha 复现反证 → 官方 `too heated` 锁定 → 次日 `#714` 第三方合入修复 | 时间线存档，`ghost` 操作、`bab60912` 已修 |
 
 ## 上报模板
 
